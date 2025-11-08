@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quiz-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: quiz-backend
+  template:
+    metadata:
+      labels:
+        app: quiz-backend
+    spec:
+      containers:
+      - name: quiz-backend
+        image: quiz-backend:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 9096
+        env:
+        - name: SPRING_DATASOURCE_URL
+          value: "jdbc:mysql://mysql:3306/quiz"
+        - name: SPRING_DATASOURCE_USERNAME
+          value: "root"
+        - name: SPRING_DATASOURCE_PASSWORD
+          value: "Charan_@2005"
+        - name: SERVER_PORT
+          value: "9096"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: quiz-backend
+spec:
+  selector:
+    app: quiz-backend
+  ports:
+  - port: 9096
+    targetPort: 9096
+  type: ClusterIP
